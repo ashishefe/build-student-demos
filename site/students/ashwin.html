@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two months · a project · for Ashwin</title>
+  <meta name="description" content="A curated set of six projects and a getting-started kit, made for Ashwin at Gokhale Institute. Stats, risk, and sustainability via public data.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------------------------------------------
+       PERSONALIZATION KNOBS — swap these per student.
+       Five lines + a name in the body and the page feels bespoke.
+    ------------------------------------------------------------------ */
+    :root {
+      --color-bg:          #faf6f1;   /* warm cream */
+      --color-text:        #2a2622;   /* warm charcoal */
+      --color-muted:       #6b6357;   /* warm gray for secondary text */
+      --color-accent:      #b85042;   /* muted terracotta */
+      --color-accent-soft: #f3dcd6;   /* tint for backgrounds */
+      --color-rule:        #e8e0d4;   /* warm rule */
+      --color-card:        #ffffff;
+      --font-display:      'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body:         'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ------------------------------------------------------------------
+       Base
+    ------------------------------------------------------------------ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 56px 28px 96px;
+    }
+
+    /* ------------------------------------------------------------------
+       Typography
+    ------------------------------------------------------------------ */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--color-text);
+    }
+
+    h1 { font-size: 56px; font-weight: 500; letter-spacing: -0.02em; }
+    h2 { font-size: 34px; }
+    h3 { font-size: 22px; }
+    h4 { font-size: 18px; font-weight: 600; }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      transition: opacity 120ms ease;
+    }
+    a:hover { opacity: 0.7; }
+
+    .arrow::after { content: " →"; }
+
+    code {
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: var(--color-accent-soft);
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: var(--color-text);
+    }
+
+    em { font-style: italic; }
+    strong { font-weight: 600; }
+
+    .muted { color: var(--color-muted); }
+    .small { font-size: 14px; }
+
+    /* ------------------------------------------------------------------
+       Header / hero
+    ------------------------------------------------------------------ */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      color: var(--color-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 80px;
+    }
+    .topbar a {
+      color: var(--color-muted);
+      border-bottom: none;
+    }
+    .topbar a:hover { color: var(--color-accent); }
+
+    .hero {
+      margin-bottom: 88px;
+    }
+    .hero .eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--color-accent);
+      margin-bottom: 18px;
+    }
+    .hero h1 { margin-bottom: 28px; }
+    .hero .lede {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--color-text);
+      max-width: 36em;
+      margin-bottom: 36px;
+    }
+    .hero .lede .muted { color: var(--color-muted); }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .nav a {
+      color: var(--color-muted);
+      border-bottom: 1px dotted var(--color-muted);
+      padding-bottom: 1px;
+    }
+    .nav a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+    /* ------------------------------------------------------------------
+       Section structure
+    ------------------------------------------------------------------ */
+    section {
+      margin-bottom: 96px;
+    }
+    section:last-of-type { margin-bottom: 0; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      margin-bottom: 18px;
+    }
+    .section-lede {
+      max-width: 38em;
+      font-size: 18px;
+      color: var(--color-muted);
+      margin-bottom: 48px;
+    }
+
+    /* ------------------------------------------------------------------
+       Project card
+    ------------------------------------------------------------------ */
+    .project {
+      padding: 36px 0;
+      border-top: 1px solid var(--color-rule);
+    }
+    .project:last-of-type { border-bottom: 1px solid var(--color-rule); }
+
+    .project-head {
+      display: flex;
+      gap: 24px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .project-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 32px;
+      color: var(--color-accent);
+      flex-shrink: 0;
+      width: 56px;
+    }
+    .project-title { font-size: 28px; }
+    .project-pitch {
+      margin: 4px 0 28px 80px;
+      max-width: 36em;
+      color: var(--color-text);
+      font-size: 17px;
+    }
+    @media (max-width: 600px) {
+      .project-head { flex-direction: column; gap: 4px; }
+      .project-num { width: auto; font-size: 22px; }
+      .project-pitch { margin-left: 0; }
+    }
+
+    .project-body {
+      margin-left: 80px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 600px) {
+      .project-body { margin-left: 0; }
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 18px;
+      align-items: baseline;
+    }
+    @media (max-width: 600px) {
+      .field { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    .field-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      font-weight: 600;
+      padding-top: 2px;
+    }
+    .field-body p { margin-bottom: 8px; }
+    .field-body p:last-child { margin-bottom: 0; }
+
+    .repo-line { margin-bottom: 12px; }
+    .repo-line:last-child { margin-bottom: 0; }
+    .repo-name { font-weight: 600; }
+
+    .tags { color: var(--color-muted); }
+    .tags span { display: inline-block; margin-right: 14px; }
+
+    .take {
+      font-style: italic;
+      color: var(--color-text);
+      border-left: 2px solid var(--color-accent);
+      padding-left: 14px;
+      max-width: 36em;
+    }
+
+    /* ------------------------------------------------------------------
+       Getting-started comparison
+    ------------------------------------------------------------------ */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 700px) {
+      .compare { grid-template-columns: 1fr; }
+    }
+    .tool {
+      background: var(--color-card);
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 28px 26px;
+    }
+    .tool h3 {
+      margin-bottom: 6px;
+      font-size: 24px;
+    }
+    .tool .who {
+      font-size: 14px;
+      color: var(--color-muted);
+      margin-bottom: 20px;
+    }
+    .tool ul {
+      margin: 0 0 20px;
+      padding-left: 18px;
+    }
+    .tool ul li { margin-bottom: 6px; }
+    .tool .links { font-size: 14px; }
+    .tool .links p { margin-bottom: 6px; }
+    .tool .links strong {
+      display: inline-block;
+      width: 70px;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+
+    .which-model {
+      background: var(--color-accent-soft);
+      padding: 24px 26px;
+      border-radius: 6px;
+      margin-bottom: 36px;
+    }
+    .which-model h4 { margin-bottom: 10px; }
+
+    /* ------------------------------------------------------------------
+       Meta section
+    ------------------------------------------------------------------ */
+    .beats {
+      counter-reset: beat;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 36px;
+    }
+    .beats li {
+      counter-increment: beat;
+      position: relative;
+      padding-left: 56px;
+      padding-bottom: 22px;
+      border-left: 1px solid var(--color-rule);
+      margin-left: 14px;
+    }
+    .beats li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .beats li::before {
+      content: counter(beat);
+      position: absolute;
+      left: -14px;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: white;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .beats li h4 {
+      margin-bottom: 4px;
+      font-size: 17px;
+    }
+    .beats li p {
+      color: var(--color-muted);
+      font-size: 16px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin: 32px 0;
+    }
+    @media (max-width: 700px) {
+      .split { grid-template-columns: 1fr; }
+    }
+    .split-col {
+      background: var(--color-card);
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 22px 24px;
+    }
+    .split-col h4 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+    .split-col ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--color-muted);
+      font-size: 15px;
+    }
+    .split-col ul li { margin-bottom: 6px; }
+
+    .punchline {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.4;
+      max-width: 32em;
+      margin: 40px 0 16px;
+      color: var(--color-text);
+    }
+    .punchline em { color: var(--color-accent); }
+
+    /* ------------------------------------------------------------------
+       Footer
+    ------------------------------------------------------------------ */
+    .signoff {
+      margin-top: 96px;
+      padding-top: 28px;
+      border-top: 1px solid var(--color-rule);
+      font-size: 14px;
+      color: var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .signoff .author {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--color-text);
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <div class="topbar">
+      <span>For Ashwin · From Ashish</span>
+      <span>May 2026</span>
+    </div>
+
+    <!-- ===================================================================
+         HERO
+    =================================================================== -->
+    <header class="hero">
+      <span class="eyebrow">A note in answer to your message</span>
+      <h1>Two months. A project. A way of working.</h1>
+      <p class="lede">
+        You wrote asking for project ideas for your summer break — something that
+        builds essential skills, in statistics, risk, or sustainability. <span class="muted">This
+        is the answer. Six options. Some scaffolding for how to actually start.
+        And, at the end, a peek at how this page itself got made — because how
+        it got made is the point.</span>
+      </p>
+
+      <nav class="nav">
+        <a href="#projects">Six projects</a>
+        <a href="#start">How to actually start</a>
+        <a href="#meta">How this page was made</a>
+      </nav>
+    </header>
+
+    <!-- ===================================================================
+         INTRO / FRAMING
+    =================================================================== -->
+    <section>
+      <p class="section-label">First, a small reframe</p>
+      <h2 class="section-title">I'm not going to teach you any of these.</h2>
+      <p style="max-width: 38em; margin-bottom: 18px;">
+        Someone else, somewhere on the internet, has already done a better job
+        than I would. I'm going to point you to <em>them</em>, and let you read
+        their code. Most of what looks like "knowing how to do things" in 2026
+        is really <strong>knowing what to look up, and knowing how to stand on
+        what's there.</strong>
+      </p>
+      <p style="max-width: 38em; margin-bottom: 18px;">
+        Every project below has the same shape:
+      </p>
+      <ul style="max-width: 38em; padding-left: 20px;">
+        <li><strong>The data</strong> — a public source you can pull yourself.</li>
+        <li><strong>Stand on these</strong> — one or two GitHub repos by people who already did something interesting with this data. Read their work. Run it. Break it.</li>
+        <li><strong>Skills you'll build</strong> — what you'll actually walk away with.</li>
+        <li><strong>Your take</strong> — one open question that turns this from <em>their</em> project into <em>yours</em>.</li>
+      </ul>
+      <p style="max-width: 38em; margin-top: 18px;" class="muted">
+        Pick one. Or remix two. Eight weeks is enough to ship something small
+        and real if you stop trying to be original on day one.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         GITHUB PRIMER — quick detour for absolute beginners
+    =================================================================== -->
+    <section>
+      <p class="section-label">A quick detour</p>
+      <h2 class="section-title">What's a "GitHub repo," anyway?</h2>
+      <p style="max-width: 38em; margin-bottom: 14px;">
+        Fair question. If you've never used GitHub, the next section will read
+        like a foreign menu. Two minutes of context now saves you a lot of
+        frustration later.
+      </p>
+      <p style="max-width: 38em; margin-bottom: 14px;">
+        <strong>GitHub</strong> is a website where people put their code,
+        publicly, for anyone to read. A <strong>repo</strong> (short for
+        "repository") is one project's worth of code — a folder of files plus
+        the full history of every change ever made to it. Free to browse, free
+        to download. Most modern software, including the engines inside Codex
+        and Claude Code themselves, lives on GitHub.
+      </p>
+      <p style="max-width: 38em; margin-bottom: 14px;">
+        When I say <em>stand on these</em> in the cards below, the concrete
+        workflow is:
+      </p>
+      <ol style="max-width: 38em; padding-left: 22px; margin-bottom: 18px;">
+        <li style="margin-bottom: 6px;"><strong>Click the link.</strong> It opens the repo on github.com.</li>
+        <li style="margin-bottom: 6px;"><strong>Read the README first.</strong> Always. It's the long file rendered at the bottom of the repo page, and it tells you what the project does and how to run it.</li>
+        <li style="margin-bottom: 6px;"><strong>Browse the code in the browser.</strong> Every file is right there — click and read. No download needed.</li>
+        <li style="margin-bottom: 6px;"><strong>When you want to actually run it on your laptop, you have two options:</strong>
+          <ul style="padding-left: 18px; margin-top: 4px;">
+            <li><em>Easy</em> — click the green <strong>&lt;&gt; Code</strong> button on the repo page, then <strong>Download ZIP</strong>. Unzip on your laptop, open the folder in Codex or Claude Code.</li>
+            <li><em>Slightly slicker</em> — in your terminal, run <code>git clone &lt;repo-url&gt;</code>. Same result, but the folder stays linked to GitHub so you can pull updates later.</li>
+          </ul>
+        </li>
+      </ol>
+      <p style="max-width: 38em;" class="muted">
+        If any of that already makes no sense — <em>terminal</em>, <em>clone</em>,
+        <em>unzip into a folder</em> — that is your literal first question for
+        the AI. Don't be embarrassed. Everyone started not knowing what
+        <code>git clone</code> did.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS
+    =================================================================== -->
+    <section id="projects">
+      <p class="section-label">Section i — Six projects</p>
+      <h2 class="section-title">Pick one. Read the code others wrote. Then add your line of inquiry.</h2>
+      <p class="section-lede">
+        Roughly ordered easiest-to-hardest. Cricket data is the friendliest
+        on-ramp. Air-quality forecasting is the most technically demanding.
+        None of them are out of reach for two focused months.
+      </p>
+
+      <!-- ============ 01. Cricket × statistics ============ -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-num">01</div>
+          <h3 class="project-title">Cricket × statistics</h3>
+        </div>
+        <p class="project-pitch">
+          The friendliest possible on-ramp to applied data work. The data is rich,
+          familiar, free, and people argue about it for sport — so your conclusions
+          will get read.
+        </p>
+        <div class="project-body">
+
+          <div class="field">
+            <div class="field-label">The data</div>
+            <div class="field-body">
+              <p><a href="https://cricsheet.org" class="arrow">Cricsheet</a> — ball-by-ball JSON/CSV for IPL, Tests, ODIs, T20Is, across ~40 leagues, men's and women's, 2001 onwards. The de facto open cricket dataset.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Stand on these</div>
+            <div class="field-body">
+              <div class="repo-line">
+                <a href="https://github.com/tadano13/IPL-Analyzer-2008-2025" class="repo-name arrow">tadano13/IPL-Analyzer-2008-2025</a>
+                <p class="muted">A deployed Streamlit dashboard built on ball-by-ball IPL data (2008–2025) with venue and pitch analysis, head-to-head matchups, Orange/Purple Cap tracking, and a Random Forest match-outcome predictor with confidence scoring. Play with the <a href="https://ipl-analyzer-2008-2025-nish.streamlit.app/">live app</a> first, then read the code to see how raw <code>deliveries.csv</code> becomes interactive charts and a model.</p>
+              </div>
+              <div class="repo-line">
+                <a href="https://github.com/avinashyadav16/ipl-analytics" class="repo-name arrow">avinashyadav16/ipl-analytics</a>
+                <p class="muted">Jupyter notebooks (score prediction, dataset prep) <em>and</em> a modular Streamlit app covering toss impact, boundary distributions, bowler dismissal patterns, and venue effects across 2008–2024. The notebook → app split shows the natural arc from EDA in pandas to a shippable artifact — exactly what you should imitate.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Skills you'll build</div>
+            <div class="field-body tags">
+              <span>pandas</span><span>matplotlib / Plotly</span><span>EDA</span><span>intro ML (scikit-learn)</span><span>Streamlit</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Your take</div>
+            <div class="field-body">
+              <p class="take">Both repos report a "toss winners win more often" effect, but neither separates it by venue type — dew-prone vs dry, coastal vs inland. Using Cricsheet, show that the toss advantage is concentrated in a handful of grounds where dew or pitch deterioration matters. Once you control for venue, does the toss effect mostly disappear?</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ============ 02. IPL auctions × economics ============ -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-num">02</div>
+          <h3 class="project-title">IPL auctions × economics</h3>
+        </div>
+        <p class="project-pitch">
+          The only place where auction theory, sports analytics, and your econ
+          first-year intuitions about winner's curse all converge on a single
+          spreadsheet.
+        </p>
+        <div class="project-body">
+
+          <div class="field">
+            <div class="field-label">The data</div>
+            <div class="field-body">
+              <p><a href="https://www.kaggle.com/datasets/kalilurrahman/ipl-player-auction-dataset-from-start-to-now" class="arrow">IPL Player Auction Dataset (2013–present)</a> on Kaggle, by Kalilur Rahman. Pair with <a href="https://cricsheet.org">Cricsheet</a> ball-by-ball for player performance features.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Stand on these</div>
+            <div class="field-body">
+              <div class="repo-line">
+                <a href="https://github.com/shayan09/IPL-Analysis" class="repo-name arrow">shayan09/IPL-Analysis</a>
+                <p class="muted">An XGBoost model that recommends which players to buy and retain at auction, built on <code>matches.csv</code>, <code>deliveries.csv</code> and player data, with a HighCharts dashboard. Won a hackathon. The notebooks (<code>Model_IPL.ipynb</code>, <code>ipl_analysis.ipynb</code>) walk the full pipeline from raw data to recommendation.</p>
+              </div>
+              <div class="repo-line">
+                <a href="https://github.com/mancunian1792/ipl_mock_auction" class="repo-name arrow">mancunian1792/ipl_mock_auction</a>
+                <p class="muted">Scrapes 2008–2019 player stats, builds a heuristic rating, and solves squad selection as a <strong>binary integer program</strong> under a 30-crore budget with role and overseas-player constraints. Exactly the place where private-value vs common-value bidding intuitions become concrete.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Skills you'll build</div>
+            <div class="field-body tags">
+              <span>auction theory</span><span>regression / ML valuation</span><span>constrained optimization</span><span>sports-data wrangling</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Your take</div>
+            <div class="field-body">
+              <p class="take">Pick any post-2018 IPL season. Compute each franchise's "runs (or wickets) per crore spent." Test whether teams that overpaid for marquee players (top 5 by price) systematically underperformed their spend. Then decide — does the pattern look more like winner's curse, or like rational signaling to fans and sponsors?</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ============ 03. Monsoon × markets ============ -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-num">03</div>
+          <h3 class="project-title">Monsoon × markets</h3>
+        </div>
+        <p class="project-pitch">
+          The first project on this list that maps onto a real Indian
+          policy question. Rainfall is variable, prices respond, farmers bear
+          the variance. How does the chain actually work?
+        </p>
+        <div class="project-body">
+
+          <div class="field">
+            <div class="field-label">The data</div>
+            <div class="field-body">
+              <p><a href="https://agmarknet.gov.in/" class="arrow">Agmarknet</a> — daily mandi-level commodity prices, across thousands of markets.</p>
+              <p><a href="https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html" class="arrow">IMD Pune gridded rainfall</a> at 0.25° × 0.25°, 1901–2024 — the canonical India rainfall dataset.</p>
+              <p><a href="https://github.com/iamsaswata/imdlib" class="arrow">IMDLIB</a> — a Python wrapper that makes IMD data usable in five lines instead of fifty.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Stand on these</div>
+            <div class="field-body">
+              <div class="repo-line">
+                <a href="https://github.com/rahuldkjain/Crop_Prediction" class="repo-name arrow">rahuldkjain/Crop_Prediction (ApnaAnaaj)</a>
+                <p class="muted">Forecasts prices for ~23 Indian commodities, training on annual rainfall and WPI data from data.gov.in, with a Flask dashboard and 12-month-ahead predictions. Wires rainfall into a price model end-to-end (crawl → train → serve), 85+ stars — but its naive decision tree leaves obvious room for you to do better.</p>
+              </div>
+              <div class="repo-line">
+                <a href="https://github.com/vibhor98/Analysis-of-agricultural-trends-in-time-series-dataset" class="repo-name arrow">vibhor98/Analysis-of-agricultural-trends-in-time-series-dataset</a>
+                <p class="muted">Time-series analysis of Maharashtra APMC mandi prices vs MSP, with outlier detection and STR seasonal decomposition in a single, well-narrated Jupyter notebook. No rainfall yet — which is your opening. Layering IMD gridded rainfall onto this clean mandi-price spine is the natural next step.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Skills you'll build</div>
+            <div class="field-body tags">
+              <span>time-series decomposition</span><span>geospatial joins</span><span>reasoning about weather shocks</span><span>web scraping / API ETL</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Your take</div>
+            <div class="field-body">
+              <p class="take">Pick one commodity and one state. Does a monsoon shock show up <em>first</em> in arrivals, in prices, or in price <em>volatility</em>? Does the lag look the same across districts inside that state — or does irrigation infrastructure flatten it?</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ============ 04. India VIX × risk ============ -->
+      <article class="project" id="vix-card">
+        <div class="project-head">
+          <div class="project-num">04</div>
+          <h3 class="project-title">India VIX × risk</h3>
+        </div>
+        <p class="project-pitch">
+          The cleanest place to learn risk and time-series finance at once.
+          India VIX is updated daily, options data is public, and event days
+          (RBI announcements, election results, budget) give you natural
+          experiments built into the calendar.
+        </p>
+        <div class="project-body">
+
+          <div class="field">
+            <div class="field-label">The data</div>
+            <div class="field-body">
+              <p><a href="https://www.nseindia.com/products-services/indices-india-vix" class="arrow">NSE India — India VIX historical archives</a> (the canonical source for the daily series).</p>
+              <p>For programmatic access, use the <code>yfinance</code> Python library with ticker <code>^INDIAVIX</code> — three lines of code and you have the full daily series.</p>
+              <p><a href="https://www.nseindia.com/option-chain" class="arrow">NSE option chain</a> — public live NIFTY option chain, the raw input for any implied-vol analysis.</p>
+              <p class="small muted">A note: NSE blocks bots aggressively. yfinance routes around this for index data; for the option chain itself, expect to either click-and-download or use a community wrapper.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Stand on these</div>
+            <div class="field-body">
+              <div class="repo-line">
+                <a href="https://github.com/Gaurav7888/Predicting_Market_Volatility" class="repo-name arrow">Gaurav7888/Predicting_Market_Volatility</a>
+                <p class="muted">Two Jupyter notebooks applying GARCH and an LSTM to India VIX daily data, with Value-at-Risk estimation and volatility-clustering checks. Walks realized vol → model fitting → a risk metric end-to-end on the exact dataset you'll be using.</p>
+              </div>
+              <div class="repo-line">
+                <a href="https://github.com/RutvijBhutaiya/NIFTY-Volatility-Prediction" class="repo-name arrow">RutvijBhutaiya/NIFTY-Volatility-Prediction</a>
+                <p class="muted">Five regression studies (2008–2021) testing whether macro drivers — FII/DII flows, crude oil, USD/INR, GSec yields, VIX itself — predict NIFTY moves. The README is unusually rigorous about hypothesis framing and the limits of prediction, an honest counterweight to over-confident model-building.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Skills you'll build</div>
+            <div class="field-body tags">
+              <span>GARCH / realized vol</span><span>VaR &amp; risk metrics</span><span>event-study design</span><span>financial time-series cleaning</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Your take</div>
+            <div class="field-body">
+              <p class="take">Around the 2024 Lok Sabha result day (June 4, 2024), India VIX moved sharply. Replicate the spike. Then test — was the option-implied move (from NIFTY straddle pricing the day before) larger or smaller than the realized move? Explain the gap.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ============ 05. Satellites × sustainability ============ -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-num">05</div>
+          <h3 class="project-title">Satellites × sustainability</h3>
+        </div>
+        <p class="project-pitch">
+          The most creative-data-source project on this page. Free 10-metre
+          satellite imagery exists. You can ask "where are the brick kilns?" or
+          "how is tree cover changing in Maharashtra?" without filing a single
+          RTI.
+        </p>
+        <div class="project-body">
+
+          <div class="field">
+            <div class="field-label">The data</div>
+            <div class="field-body">
+              <p><a href="https://dataspace.copernicus.eu/" class="arrow">Sentinel-2 / ESA Copernicus</a> — 10m-resolution multispectral imagery, free and global, refreshed every 5 days. A single tile of pixels lets you ask kiln-mapping, tree-cover, or urban-heat questions directly.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Stand on these</div>
+            <div class="field-body">
+              <div class="repo-line">
+                <a href="https://github.com/aditiagarwal-02/brick-kiln" class="repo-name arrow">aditiagarwal-02/brick-kiln</a>
+                <p class="muted">An AAAI'24 submission that detects brick kilns across Delhi, Haryana, and UP from satellite tiles, with ~80k labelled images, GradCAM visualisations, transfer learning from a Bangladesh-trained model, and a live Streamlit demo. Shows the full loop — data, model, active-learning refinement, and a tangible "where the kilns are" output that ties directly to 8–14% of India's air pollution.</p>
+              </div>
+              <div class="repo-line">
+                <a href="https://github.com/wri/sentinel-tree-cover" class="repo-name arrow">wri/sentinel-tree-cover</a>
+                <p class="muted">The World Resources Institute's pipeline mapping trees outside forests at 10m using Sentinel-1/2 with a U-Net + ConvGRU architecture, published in <em>Remote Sensing of Environment</em>. A peer-reviewed scaffold with released model weights — you inherit, you don't start from raw bands.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Skills you'll build</div>
+            <div class="field-body tags">
+              <span>geospatial Python (rasterio, GEE)</span><span>satellite preprocessing</span><span>CNN transfer learning</span><span>reproducible pipelines</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Your take</div>
+            <div class="field-body">
+              <p class="take">Pick one taluk in Maharashtra. Using Sentinel-2 tiles from 2019 and 2024, can you defend a number for how much tree cover (or kiln count) changed there? More importantly — how would you convince a sceptical district officer that your number is not just a cloud-masking artefact?</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ============ 06. Air quality × forecasting ============ -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-num">06</div>
+          <h3 class="project-title">Air quality × forecasting</h3>
+        </div>
+        <p class="project-pitch">
+          The most technically demanding of the six. Indian CPCB data is messy,
+          time-series is genuinely hard, and the post-COVID structural break is
+          a beautiful trap that every existing model walks straight into.
+        </p>
+        <div class="project-body">
+
+          <div class="field">
+            <div class="field-label">The data</div>
+            <div class="field-body">
+              <p><a href="https://airquality.cpcb.gov.in/AQI_India/" class="arrow">CPCB National Air Quality Index portal</a> — station-level CAAQMS data across Indian cities.</p>
+              <p><a href="https://openaq.org/" class="arrow">OpenAQ</a> — global AQ aggregator with strong India coverage, well-documented API.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Stand on these</div>
+            <div class="field-body">
+              <div class="repo-line">
+                <a href="https://github.com/imshreyshah/air-quality-analysis-forecasting" class="repo-name arrow">imshreyshah/air-quality-analysis-forecasting</a>
+                <p class="muted">Uses CPCB multi-city Indian AQI data and works through four clean notebooks: SARIMA, Facebook Prophet, RNN-LSTM, and a descriptive/seasonality EDA. Each method gets its own notebook — read one model end-to-end before stacking the comparison.</p>
+              </div>
+              <div class="repo-line">
+                <a href="https://github.com/kuhu12/AirPollutantForecasting" class="repo-name arrow">kuhu12/AirPollutantForecasting</a>
+                <p class="muted">Forecasts six pollutants at ITO, New Delhi using nine years (2007–2015) of CPCB station data, comparing seasonal ARIMA against a feed-forward neural net, reporting R², RMSE, MAE, MAPE. A useful contrast: single-station deep-dive in R, which forces a methodology conversation with Repo 1's multi-city Python notebooks.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Skills you'll build</div>
+            <div class="field-body tags">
+              <span>time-series decomposition</span><span>ARIMA / SARIMA</span><span>Prophet</span><span>RMSE / MAPE evaluation</span><span>cleaning messy real-world data</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Your take</div>
+            <div class="field-body">
+              <p class="take">The popular Kaggle "Air Quality Data in India" snapshot ends in 2020. Pull the last 12 months of CPCB or OpenAQ data for one Indian city yourself. Retrain the best model from Repo 1 on the older window. Report where the forecast breaks down post-COVID — and explain <em>why</em> it breaks.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ===================================================================
+         GETTING STARTED
+    =================================================================== -->
+    <section id="start">
+      <p class="section-label">Section ii — How to actually start</p>
+      <h2 class="section-title">Spend the twenty dollars.</h2>
+      <p class="section-lede">
+        Both of the tools below have a $20/month tier that's more than enough
+        for a student doing one project. The free tiers are real but limited
+        — you'll spend more time waiting than learning. Twenty dollars across
+        two months is less than three coffees. It is the single highest-leverage
+        investment you can make in your own learning this year.
+      </p>
+
+      <p style="margin-bottom: 14px;"><strong>Pick one. Either is fine. They do similar things differently.</strong></p>
+
+      <div class="compare">
+        <div class="tool">
+          <h3>Codex</h3>
+          <p class="who">OpenAI · included in ChatGPT Plus ($20/mo)</p>
+          <ul>
+            <li>Desktop app for Mac and Windows; also a CLI and a web interface — they all share your account.</li>
+            <li>Strong for "make this work" iteration loops; good IDE integration.</li>
+            <li>Plus rate limits are doubled for a limited promotional window (May 2026).</li>
+          </ul>
+          <div class="links">
+            <p><strong>macOS</strong> <a href="https://persistent.oaistatic.com/codex-app-prod/Codex.dmg">Apple Silicon</a> · <a href="https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg">Intel</a></p>
+            <p><strong>Windows</strong> <a href="https://get.microsoft.com/installer/download/9PLM9XGG6VKS?cid=website_cta_psi">Microsoft Store</a></p>
+            <p><strong>Docs</strong> <a href="https://developers.openai.com/codex/app">developers.openai.com/codex/app</a></p>
+          </div>
+        </div>
+
+        <div class="tool">
+          <h3>Claude Code</h3>
+          <p class="who">Anthropic · included in Claude Pro ($20/mo)</p>
+          <ul>
+            <li>Desktop app for Mac and Windows with parallel sessions, a side-by-side diff view, a live preview pane, and an integrated terminal.</li>
+            <li>Pro plan includes both <strong>Sonnet 4.6</strong> (faster, cheaper) and <strong>Opus 4.7</strong> (slower, sharper) — you choose per task from a dropdown.</li>
+            <li>"Perfect for short coding sprints in small codebases" — Anthropic's own framing of the Pro tier.</li>
+          </ul>
+          <div class="links">
+            <p><strong>macOS</strong> <a href="https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect">Universal DMG</a></p>
+            <p><strong>Windows</strong> <a href="https://claude.ai/api/desktop/win32/x64/setup/latest/redirect">x64</a> · <a href="https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect">ARM64</a></p>
+            <p><strong>Docs</strong> <a href="https://code.claude.com/docs/en/desktop-quickstart">code.claude.com/docs</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="which-model">
+        <h4>Which model should you use, day to day?</h4>
+        <p style="margin-bottom: 10px;">
+          On <strong>Claude Code</strong>: default to <strong>Sonnet 4.6</strong>.
+          It's faster, cheaper on your plan, and good at 90% of what a beginner
+          throws at it. Switch to <strong>Opus 4.7</strong> only when you've
+          been stuck for an hour on something genuinely hard — a tricky
+          architecture call, a subtle bug. Burning Opus on "rename this
+          variable" is exactly how you run out of plan in week one.
+        </p>
+        <p>
+          On <strong>Codex</strong>: just use the default. Codex auto-selects
+          model based on your plan and the task, and as of May 2026 there's no
+          public knob worth tuning by hand for a beginner.
+        </p>
+      </div>
+
+      <h4 style="margin-bottom: 8px;">Your first session, concretely</h4>
+      <ul style="padding-left: 20px; margin: 0 0 14px;">
+        <li>Pick one project from the six above.</li>
+        <li>Clone one of its "Stand on these" repos to a folder on your laptop. <code>git clone &lt;url&gt;</code> in your terminal.</li>
+        <li>Open that folder in Codex or Claude Code (the app will ask).</li>
+        <li>First message, literally: <em>"Walk me through this codebase. What does it do, file by file? I'm a first-year undergrad student who knows pandas a little. Use simple language."</em></li>
+        <li>Once you understand it: ask the AI to run it. Then ask the AI to break one specific thing and watch what happens.</li>
+        <li>Then — and only then — start on your own take.</li>
+      </ul>
+      <p class="muted small">If you can't even get the repo to run on your laptop, that's not a failure — that's the actual first hard problem. Ask the AI to help. That's literally what the $20 is for.</p>
+    </section>
+
+    <!-- ===================================================================
+         META — how this page was made
+    =================================================================== -->
+    <section id="meta">
+      <p class="section-label">Section iii — A small confession</p>
+      <h2 class="section-title">How this page was made.</h2>
+      <p class="section-lede">
+        You're reading this page. It looks like a finished thing. I want to
+        show you the strings — because the strings are the actual lesson.
+        This page was built in roughly an hour, by Ashish talking with an AI
+        (Claude, in this case). Here's what that looked like, beat by beat.
+      </p>
+
+      <ol class="beats">
+        <li>
+          <h4>Your WhatsApp message landed.</h4>
+          <p>Ashish screenshotted it, dropped it into Claude, and said: "Let's have a quick conversation about what we can talk to him about, and then let's go and build it."</p>
+        </li>
+        <li>
+          <h4>Claude asked three clarifying questions, not zero.</h4>
+          <p>Who is Ashwin — undergrad? Year? Coding background? What's the artifact — polished demos, or empty repos to fork? Cover all three of your interests, or pick the strongest? The questions <em>narrowed the problem</em> before any building started. Most students skip this step. Most students then build the wrong thing.</p>
+        </li>
+        <li>
+          <h4>Ashish made the actual decisions.</h4>
+          <p>Three topics from him (cricket, sustainability scrape, India VIX). Three more after Claude suggested options (monsoon × prices, IPL auctions, air quality). The <strong>pedagogical</strong> call — "don't build the demos for him, point him at others' work" — also from Ashish. The <strong>reusable scaffolding</strong> idea — "the next student gets a slightly different colour scheme, but the structure stays" — also from Ashish.</p>
+        </li>
+        <li>
+          <h4>Claude went off and did the grunt work.</h4>
+          <p>Six research subagents in parallel, each finding two real GitHub repos for one of the six topics, verifying every URL actually loads. Fetching install docs for Codex and Claude Code. Pulling Thariq's style guide for the design language. Then writing this HTML.</p>
+        </li>
+        <li>
+          <h4>This very section is here because Ashish asked for it.</h4>
+          <p>His exact instruction: "Use your HTML building magic to explain how this conversation helped build the thing the student is looking at. The point is to demystify the process." So — here we are. You're inside the ouroboros.</p>
+        </li>
+      </ol>
+
+      <h4 style="margin-bottom: 14px;">What did each of us actually do?</h4>
+      <div class="split">
+        <div class="split-col">
+          <h4>Ashish (a human)</h4>
+          <ul>
+            <li>Decided this page should exist at all.</li>
+            <li>Knew what would land for you specifically.</li>
+            <li>Picked the six topics.</li>
+            <li>Made the call: link to others' work, don't reinvent.</li>
+            <li>Invented the reusable-per-student scaffolding idea.</li>
+            <li>Said "no" to a few things Claude suggested.</li>
+            <li>Pushed for the meta-section you're reading now.</li>
+          </ul>
+        </div>
+        <div class="split-col">
+          <h4>Claude (an AI)</h4>
+          <ul>
+            <li>Asked clarifying questions before building.</li>
+            <li>Searched the web for real GitHub repos.</li>
+            <li>Verified every URL with an actual HTTP fetch.</li>
+            <li>Pulled current install docs from openai.com and claude.com.</li>
+            <li>Wrote the HTML, the CSS, this paragraph.</li>
+            <li>Did six parallel research streams in roughly two minutes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="max-width: 38em;">
+        Notice the split. The human moves are <strong>judgment</strong>:
+        knowing who you are, what would help, what to skip. The AI moves are
+        <strong>execution</strong>: search, verify, write, repeat. Neither side
+        of this is doing the other's job. Both are doing what they're better at.
+      </p>
+
+      <p class="punchline">
+        You might think AI means working <em>less</em>.<br>
+        For people who are actually curious, the opposite happens.
+      </p>
+
+      <p style="max-width: 38em;">
+        The cost of getting started drops, so you start more often. The cost
+        of being stuck drops, so you push further. The cost of bad first drafts
+        drops, so you write more drafts. None of this makes you lazy. The
+        opposite — when climbing gets easier, real climbers don't sit at the
+        bottom of the hill. <strong>They go up bigger mountains.</strong>
+      </p>
+
+      <p style="max-width: 38em;" class="muted">
+        That's the offer here. Pick one project. Use the twenty dollars. Stand
+        on the shoulders of the people in those repos. In eight weeks, ship
+        something small, real, yours. The AI is in the picture the whole time,
+        but the curiosity has to come from you. That part doesn't have a
+        $20/month plan.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         SIGNOFF
+    =================================================================== -->
+    <div class="signoff">
+      <span class="author">— Ashish</span>
+      <span>Drop me a line when you pick one.</span>
+    </div>
+
+  </main>
+</body>
+</html>
